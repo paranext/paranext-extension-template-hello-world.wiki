@@ -19,13 +19,10 @@ If you are already familiar with building extension for Platform.Bible, we sugge
 
 
 
-1. Navigate to the `paranext-extension-template` repo [here](https://github.com/paranext/paranext-extension-template).
+1. Navigate to the `paranext-extension-template-hello-world` repo [here](https://github.com/paranext/paranext-extension-template-hello-world).
 2. Select the “Use this template” option. It will ask you to create a new repo for your extension.
-
-> The `main` branch of this template contains a very minimal extension that will be useful if you are already familiar with building extensions for Platform.Bible. If you're not yet familiar with building extensions you will want to use the `hello-world` branch instead of `main`. This branch contains a fully functioning extension that will help you to understand how to build extension. In order to use the `hello-world` branch, make sure to check the `Include all branches` checkbox when using the template to create your new repository. The rest of the documentation on this page assumes that you're working with the code provided on the `hello-world` branch.
-
 3. Clone your extension repo into the same parent directory as `paranext-core`. This means you will not have to reconfigure paths to `paranext-core`.
-4. Follow the instructions in the `paranext-extension-template README.md` to install dependencies and run the extension. `npm install` and then `npm start` will install dependencies, start Platform.Bible core, and load your extension. After this step the extension template should run without error, next you can begin changing the template details to your own extension's details.
+4. Follow the instructions in the `paranext-extension-template-hello-world README.md` to install dependencies and run the extension. `npm install` and then `npm start` will install dependencies, start Platform.Bible core, and load your extension. After this step the extension template should run without error, next you can begin changing the template details to your own extension's details.
 
 
 #### Development Environment Structure
@@ -48,20 +45,20 @@ If you are already familiar with building extension for Platform.Bible, we sugge
 
 ## Turning the template into your extension
 
-The `paranext-extension-template` contains one HTML and two React webview's that are registered and activated in `main.ts`. First, you need to add your extension details, and then you can begin implementing.
+The `paranext-extension-template-hello-world` contains one HTML and two React webview's that are registered and activated in `main.ts`. First, you need to add your extension details, and then you can begin implementing.
 
 
 ### Add extension details
 
 #### Search and Replace 
-- **Search for:** paranext-extension-template  
+- **Search for:** paranext-extension-template-hello-world  
   **Replace with:** your-extension-name
 
-- **Search for:** extensionTemplate  
+- **Search for:** extensionTemplateHelloWorld  
   **Replace with:** yourExtensionName
-- **Search for:** extension-template  
+- **Search for:** extension-template-hello-world  
   **Replace with:** your-extension
-- **Search for:** Extension Template  
+- **Search for:** Extension Template Hello World  
   **Replace with:** Your Extension   
   (Be sure to match case)
 
@@ -84,7 +81,7 @@ The backend of the sample extension is contained inside of the `main.ts` file.
 
 ##### Add provider and type definitions
 
-Before you use your data provider, you want to define the types of data and the type of data provider that you are going to be using. You do this inside of the `.d.ts` file. The code snippets below are excerpts from `paranext-extension-template.d.ts`.
+Before you use your data provider, you want to define the types of data and the type of data provider that you are going to be using. You do this inside of the `.d.ts` file. The code snippets below are excerpts from `paranext-extension-template-hello-world.d.ts`.
 
 
 
@@ -101,14 +98,14 @@ Before you use your data provider, you want to define the types of data and the 
 
 2. Define data types
 
-    Inside of the `.d.ts` file, you can separate the different data types you create by declaring different modules. See `main.ts` for how to import your `.d.ts` modules. You have the ability to define any types of data that you need. In the `paranext-extension-template` it defines a module for the template itself (and another for commands). Inside of that module it defines and exports three `DataProviderDataType`’s. 
+    Inside of the `.d.ts` file, you can separate the different data types you create by declaring different modules. See `main.ts` for how to import your `.d.ts` modules. You have the ability to define any types of data that you need. In the `paranext-extension-template-hello-world` it defines a module for the template itself (and another for commands). Inside of that module it defines and exports three `DataProviderDataType`’s. 
 
 
     Using modules is one way to better organize your code, but it is not a requirement. 
 
 
     ```typescript
-    declare module 'paranext-extension-template' {
+    declare module 'paranext-extension-template-hello-world' {
      export type ExtensionVerseSetData = string | 
     { text: string; isHeresy: boolean };
 
@@ -252,7 +249,7 @@ papi.dataProvider.decorators.ignore(peopleDataProviderEngine.getPerson);
 
 ##### Implement data provider via class
 
-The `paranext-extension-template` provider is built with a class. See Extension Anatomy for pros and cons of implementing a data provider as a [class](Extension-Anatomy#class). 
+The `paranext-extension-template-hello-world` provider is built with a class. See Extension Anatomy for pros and cons of implementing a data provider as a [class](Extension-Anatomy#class). 
 
 The class initialized below is an example data provider engine that provides easy access to Scripture from an internet API. 
 
@@ -334,7 +331,7 @@ The web view file(s) hold the front end of your extension. It is not a requireme
 
 ##### Web view - HTML
 
-The template contains one HTMl and two React web views. The example below shows how to add an HTML web view. To see a full example look at `paranext-extension-template` [here](https://github.com/paranext/paranext-extension-template). 
+The template contains one HTMl and two React web views. The example below shows how to add an HTML web view. To see a full example look at `paranext-extension-template-hello-world` [here](https://github.com/paranext/paranext-extension-template-hello-world). 
 
 
 
@@ -344,7 +341,7 @@ The template contains one HTMl and two React web views. The example below shows 
 
 
     ```javascript
-    extension-template-html.web-view.ejs
+    extension-template-hello-world-html.web-view.ejs
     ```
 
 
@@ -393,7 +390,7 @@ The template contains one HTMl and two React web views. The example below shows 
 
     ```typescript
     // @ts-expect-error ts(1192) this file has no default export; the text is exported by rollup
-    import extensionTemplateHtml from "./extension-template-html.web-view.ejs?inline";
+    import extensionTemplateHtml from "./extension-template-hello-world-html.web-view.ejs?inline";
     ```
 
 
@@ -460,7 +457,7 @@ The template contains one HTMl and two React web views. The example below shows 
 
 ##### Add Styles
 
-The example below from `paranext-extension-template` shows how to add a css stylesheet.
+The example below from `paranext-extension-template-hello-world` shows how to add a css stylesheet.
 
 
 
@@ -470,17 +467,17 @@ The example below from `paranext-extension-template` shows how to add a css styl
 
 
     ```typescript
-    extension-template-html.web-view.scss
+    extension-template-hello-world-html.web-view.scss
     ```
 
 
 2. Import stylesheet
 
-    To read about the use and importance of `?inline`, see the `paranext-extension-template` `README.md` [Special Imports section](https://github.com/paranext/paranext-extension-template/blob/main/README.md#special-imports).
+    To read about the use and importance of `?inline`, see the `paranext-extension-template-hello-world` `README.md` [Special Imports section](https://github.com/paranext/paranext-extension-template-hello-world/blob/main/README.md#special-imports).
 
 
     ```typescript
-    import extensionTemplateReactStyles from "./extension-template.web-view.scss?inline";
+    import extensionTemplateReactStyles from "./extension-template-hello-world.web-view.scss?inline";
     ```
 
 
