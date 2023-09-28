@@ -4,6 +4,8 @@ Building extension for Platform.Bible using the [minimal extension template](htt
 
 If you are already familiar with building extension for Platform.Bible, we suggest you use the [minimal extension template](https://github.com/paranext/paranext-extension-template) to start building your extension.
 
+The [Wiki of the minimal extension template](https://github.com/paranext/paranext-extension-template/wiki) contains a lot of additional documentation on extensions for Platform.Bible.
+
 ## Build the environment
 
 
