@@ -2,7 +2,7 @@
 
 Building extension for Platform.Bible using the [minimal extension template](https://github.com/paranext/paranext-extension-template) may seem like a daunting task at first. To make developing your first extension even easier we also created a [fully functional hello world template](https://github.com/paranext/paranext-extension-template-hello-world). This Wiki page describes how to configure our repositories on your local machine, and explains the contents of the fully functional 'hello world' extension template.
 
-If you are already familiar with building extension for Platform.Bible, we suggest you use the [minimal extension template](https://github.com/paranext/paranext-extension-template) to start building your extension.
+If you are already familiar with building extensions for Platform.Bible, you may find the [minimal extension template](https://github.com/paranext/paranext-extension-template) and the [Wiki page that explains its contents](https://github.com/paranext/paranext-extension-template/wiki/Your-First-Extension) to better suit your needs in starting your extension.
 
 The [Wiki of the minimal extension template](https://github.com/paranext/paranext-extension-template/wiki) contains a lot of additional documentation on extensions for Platform.Bible.
 
@@ -65,10 +65,10 @@ The `paranext-extension-template-hello-world` contains one HTML and two React we
   (Be sure to match case)
 
 #### Filenames
-You need to change the filenames of the web view and `.d.ts` files. The web views are found in `/src` and referenced inside of `main.ts`. The `.d.ts` file is found in `/src/types` and referenced in the `package.json` “types” field. See more information on the [web view](Extension-Anatomy#frontend-webview-file) and [.d.ts files](Extension-Anatomy#type-declaration-files-dts) in Extension Anatomy.
+You need to change the filenames of the web view and `.d.ts` files. The web views are found in `/src` and referenced inside of `main.ts`. The `.d.ts` file is found in `/src/types` and referenced in the `package.json` “types” field. See more information on the [web view](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#frontend-webview-file) and [.d.ts files](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#type-declaration-files-dts) in Extension Anatomy.
 
 #### Manifest
-The `manifest.json` and `package.json` files makeup your extension manifest. Add your details in these two files based on your extension name and what you renamed the files described in 1 and 2. See more information on the `manifest.json` and `package.json` files in [Extension Anatomy](Extension-Anatomy#extension-manifest).
+The `manifest.json` and `package.json` files makeup your extension manifest. Add your details in these two files based on your extension name and what you renamed the files described in 1 and 2. See more information on the `manifest.json` and `package.json` files in [Extension Anatomy](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#extension-manifest).
 
 #### Webpack
 You will need to add your extension's name into `webpack.config.main.ts`. The search and replace actions listed above will correct this for you.
@@ -89,7 +89,7 @@ Before you use your data provider, you want to define the types of data and the 
 
 1. Import the data provider models
 
-    See [Extension Anatomy](Extension-Anatomy#data-provider-engine) for more information on the data provider.
+    See [Extension Anatomy](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#data-provider-engine) for more information on the data provider.
 
 
     ```typescript
@@ -139,7 +139,7 @@ Before you use your data provider, you want to define the types of data and the 
 
 ##### Implement data provider via object 
 
-There are different ways that you can implement the data provider. The `hello-someone` data provider is built with an object. See [Extension Anatomy](Extension-Anatomy#object) for pros and cons of implementing a data provider as an object.
+There are different ways that you can implement the data provider. The `hello-someone` data provider is built with an object. See [Extension Anatomy](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#object) for pros and cons of implementing a data provider as an object.
 
 The object initialized below is an example data provider engine that provides information about people. It has three data types: 
 
@@ -251,7 +251,7 @@ papi.dataProvider.decorators.ignore(peopleDataProviderEngine.getPerson);
 
 ##### Implement data provider via class
 
-The `paranext-extension-template-hello-world` provider is built with a class. See Extension Anatomy for pros and cons of implementing a data provider as a [class](Extension-Anatomy#class). 
+The `paranext-extension-template-hello-world` provider is built with a class. See Extension Anatomy for pros and cons of implementing a data provider as a [class](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#class). 
 
 The class initialized below is an example data provider engine that provides easy access to Scripture from an internet API. 
 
@@ -387,7 +387,7 @@ The template contains one HTMl and two React web views. The example below shows 
 
 4. Import file 
 
-    The `@ts-expect-error` comment prevents TypeScript from throwing an error for the import statement by telling TypeScript that the file is actually producing what it wants to except, it just can’t tell. The importance of this line is explained further in [Extension Anatomy](Extension-Anatomy#register-web-views).
+    The `@ts-expect-error` comment prevents TypeScript from throwing an error for the import statement by telling TypeScript that the file is actually producing what it wants to except, it just can’t tell. The importance of this line is explained further in [Extension Anatomy](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#register-web-views).
 
 
     ```typescript
@@ -425,7 +425,7 @@ The template contains one HTMl and two React web views. The example below shows 
 
 6. Inside of activate
 
-    To start you need to register the web view provider. The register function takes a web view provider to serve web views for the specified web view type. The `getWebView` function creates web views or gets an existing web view if one already exists for this type and with this type - `htmlWebViewType`. See Extension Anatomy for more information on [registering web views](Extension-Anatomy#register-web-views) and [handling cleanup](Extension-Anatomy#handle-cleanup).
+    To start you need to register the web view provider. The register function takes a web view provider to serve web views for the specified web view type. The `getWebView` function creates web views or gets an existing web view if one already exists for this type and with this type - `htmlWebViewType`. See Extension Anatomy for more information on [registering web views](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#register-web-views) and [handling cleanup](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#handle-cleanup).
 
 
     ```typescript
