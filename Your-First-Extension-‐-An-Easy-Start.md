@@ -83,27 +83,34 @@ The backend of the sample extension is contained inside of the `main.ts` file.
 
 ##### Add provider and type definitions
 
-Before you use your data provider, you want to define the types of data and the type of data provider that you are going to be using. You do this inside of the `.d.ts` file. The code snippets below are excerpts from `paranext-extension-template-hello-world.d.ts`.
+Before you use your data provider, you need to define the types of data and the type of data provider that you are going to be using. You also need to add your data provider to the `papi-shared-types` `DataProviders` shared interface so TypeScript knows about your data provider. You do this inside of the `.d.ts` file. The code snippets below are excerpts from `paranext-extension-template-hello-world.d.ts`.
 
+1. Declare your extension's module
 
+    Inside your `.d.ts` file, you must declare a module with your extension's name so TypeScript and other extensions can import your extension's types:
 
-1. Import the data provider models
+    ```typescript
+    declare module 'paranext-extension-template-hello-world' {
+      // Add extension types exposed on the papi for other extensions to use here
+    }
+    ```
+
+2. Import the data provider models
 
     See [Extension Anatomy](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#data-provider-engine) for more information on the data provider.
 
 
     ```typescript
-    import type { DataProviderDataType } from "shared/models/data-provider.model";
-    import type IDataProvider from "shared/models/data-provider.interface";
+    declare module 'paranext-extension-template-hello-world' {
+      import type { DataProviderDataType } from "shared/models/data-provider.model";
+      import type IDataProvider from "shared/models/data-provider.interface";
+    }
     ```
 
 
-2. Define data types
+3. Define data types
 
-    Inside of the `.d.ts` file, you can separate the different data types you create by declaring different modules. See `main.ts` for how to import your `.d.ts` modules. You have the ability to define any types of data that you need. In the `paranext-extension-template-hello-world` it defines a module for the template itself (and another for commands). Inside of that module it defines and exports three `DataProviderDataType`’s. 
-
-
-    Using modules is one way to better organize your code, but it is not a requirement. 
+    Inside of the `.d.ts` file, you can separate the different data types you create by declaring different modules. See `main.ts` for how to import types from your `.d.ts` file. In the `paranext-extension-template-hello-world` it defines a module for the template itself (and declares `papi-shared-types` to add types that the `papi` will then know about). Inside of that module it defines and exports three `DataProviderDataType`’s. 
 
 
     ```typescript
@@ -126,15 +133,38 @@ Before you use your data provider, you want to define the types of data and the 
     ```
 
 
-3. Define data provider
+4. Define data provider
 
     Once you have defined your type(s), you can use them to define your data provider.
 
 
     ```typescript
+    // Inside the 'paranext-extension-template-hello-world' module
+
     export type ExtensionVerseDataProvider = IDataProvider<ExtensionVerseDataTypes>;
     ```
 
+5. Add your data provider to `papi-shared-types` `DataProviders` shared interface
+
+    Once you have defined your data provider type, you need to add it to the `DataProviders` shared interface in `papi-shared-types` for TypeScript to understand that your data provider is available on the `papi`:
+
+
+    ```typescript
+    declare module 'papi-shared-types' {
+      import type { ExtensionVerseDataProvider } from 'paranext-extension-template-hello-world';
+
+      export interface CommandHandlers {
+        'extensionTemplateHelloWorld.doStuff': (message: string) => {
+          response: string;
+          occurrence: number;
+        };
+      }
+
+      export interface DataProviders {
+        'paranextExtensionTemplate.quickVerse': ExtensionVerseDataProvider;
+      }
+    }
+    ```
 
 
 ##### Implement data provider via object 
@@ -169,7 +199,7 @@ const peopleDataProviderEngine: IDataProviderEngine<PeopleDataTypes> &
 
 ###### Getter example
 
-This method is used when someone uses the `useData.Greeting` hook or the `subscribeGreeting` method on the data provider PAPI creates for this engine.
+This method is used when someone uses the `useData('helloSomeone.people').Greeting` hook or the `subscribeGreeting` method on the data provider PAPI creates for this engine.
 
 
 ```typescript
@@ -182,7 +212,7 @@ async getGreeting(name: string) {
 
 ###### Setter example
 
-This method gets layered over so that you can run `this.setGreeting` inside this data provider engine, and it will send updates after returning. This method is used when someone uses the `useData.Greeting` hook on the data provider PAPI creates for this engine. 
+This method gets layered over so that you can run `this.setGreeting` inside this data provider engine, and it will send updates after returning. This method is used when someone uses the `useData('helloSomeone.people').Greeting` hook on the data provider PAPI creates for this engine. 
 
 
 ```typescript
@@ -225,7 +255,7 @@ async deletePerson(name: string) {
 
 ###### Ignored method
 
-This method gets a person's name, and creates that person if they do not exist yet. This method is named using the keyword “get”. This means that PAPI expects there to be a setPerson method as well. We can use the ignore decorator to tell PAPI to ignore this method so it will not pick it up. 
+This method gets a person's name, and creates that person if they do not exist yet. This method is named using the keyword “get”. This means that PAPI expects there to be a `setPerson` method as well. We can use the ignore decorator to tell PAPI to ignore this method so it will not pick it up. 
 
 
 ```typescript
@@ -268,14 +298,14 @@ class QuickVerseDataProviderEngine
 }
 ```
 
-Currently, the constructor of `DataProviderEngine` does nothing, but as it is a class, TypeScript requires that we call it. 
+Currently, the constructor of `DataProviderEngine` does nothing, but as it is the parent class, TypeScript requires that we call it. 
 
 For each of the three data types defined in `ExtensionVerseDataTypes` you need to implement both a getter and setter. You may also define any other functions that would be helpful to you.
 
 
 ###### Getter Example
 
-This method demonstrates one way to make a `get<data_type>` function that feels more like a normal method in that it has “multiple” parameters in its selector, which is an array of parameters. To use it, you have to wrap the parameters in an array. This method is used when someone uses the `useData.Chapter` hook or the `subscribeChapter` method on the data provider PAPI creates for this engine.
+This method demonstrates one way to make a `get<data_type>` function that feels more like a normal method in that it has “multiple” parameters in its selector, which is an array of parameters. To use it, you have to wrap the parameters in an array. This method is used when someone uses the `useData('paranextExtensionTemplate.quickVerse').Chapter` hook or the `subscribeChapter` method on the data provider PAPI creates for this engine.
 
 
 ```typescript
@@ -289,7 +319,7 @@ async getChapter(chapterInfo: [book: string, chapter: number]) {
 
 ###### Setter Example
 
-This method gets layered over so that you can run `this.setVerse` inside of this data provider engine, and it will send updates after returning. This method is used when someone uses the `useData.Verse` hook on the data provider PAPI creates for this engine. 
+This method gets layered over so that you can run `this.setVerse` inside of this data provider engine, and it will send updates after returning. This method is used when someone uses the `useData('paranextExtensionTemplate.quickVerse').Verse` hook on the data provider PAPI creates for this engine. 
 
 
 ```typescript
@@ -333,7 +363,7 @@ The web view file(s) hold the front end of your extension. It is not a requireme
 
 ##### Web view - HTML
 
-The template contains one HTMl and two React web views. The example below shows how to add an HTML web view. To see a full example look at `paranext-extension-template-hello-world` [here](https://github.com/paranext/paranext-extension-template-hello-world). 
+The template contains one HTML and two React web views. The example below shows how to add an HTML web view. To see a full example look at `paranext-extension-template-hello-world` [here](https://github.com/paranext/paranext-extension-template-hello-world). 
 
 
 
