@@ -244,7 +244,7 @@ getPerson<T extends boolean = true>(
 ...
 };
 
-papi.dataProvider.decorators.ignore(peopleDataProviderEngine.getPerson);
+papi.dataProviders.decorators.ignore(peopleDataProviderEngine.getPerson);
 ```
 
 ##### Implement data provider via class
@@ -306,7 +306,7 @@ Private methods cannot be called on the network. They can only be used locally. 
 This method name begins with the key phrase “set”, that would cause PAPI to assume that it is one of our setters and require that it has a getter. By using the `ignore` decorator we can tell the PAPI it does not need to pick up this function. This is a helpful method to use when you want to use a function on the network but do not want the PAPI to pick it up as a data type method. You could also name it anything that does not start with the “get” and “set” key phrases.
 
 ```typescript
-@papi.dataProvider.decorators.ignore
+@papi.dataProviders.decorators.ignore
 async setInternal(selector: string, data: ExtensionVerseSetData,) :
 	Promise<DataProviderUpdateInstructions<ExtensionVerseDataTypes>> { }
 ```
@@ -418,7 +418,7 @@ The template contains one HTML and two React web views. The example below shows 
 
       // cleanup, dispose resources
       const combinedUnsubscriber: UnsubscriberAsync =
-         papi.util.aggregateUnsubscriberAsyncs(
+         papi.utils.aggregateUnsubscriberAsyncs(
             (await Promise.all(unsubPromise)).concat([
               ...
               htmlWebViewProviderResolved.dispose
