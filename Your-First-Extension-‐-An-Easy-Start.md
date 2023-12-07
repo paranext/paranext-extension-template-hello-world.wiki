@@ -65,6 +65,8 @@ You will need to add your extension's name into `webpack.config.main.ts`. The se
 
 ### Add implementation
 
+See the [types and components that your extension can use from the PAPI](https://paranext.github.io/paranext-core/).
+
 #### Backend
 
 The backend of the sample extension is contained inside of the `main.ts` file.
